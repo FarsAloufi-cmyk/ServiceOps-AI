@@ -1,0 +1,22 @@
+# ServiceOps AI - Data dictionary
+
+Synthetic dataset: one row per ticket. No real customer or event.
+Opening dates span January 1–December 20, 2025 (December is partial). Dates have no timezone. Hours are elapsed; SLA measures first response.
+
+ticket_id: unique text ID (T00001 to T05000).
+opened_at: opening timestamp (YYYY-MM-DD HH:MM).
+closed_at: closure timestamp; blank when open.
+category: Delivery, Returns & Refunds, Payment, Technical or Other.
+department: team mapped from category: Logistics, Returns, Billing, Technical or General.
+agent: synthetic agent ID, department plus 01 to 05.
+channel: Email, Chat, Phone or Social.
+priority: High, Medium or Low.
+status: Resolved or Open.
+response_hours: elapsed hours to first response; present for all tickets.
+resolution_hours: elapsed hours to resolution; blank for Open.
+csat: synthetic satisfaction score from 1 to 5; blank for Open.
+sla_target_hours: first-response target: High 1, Medium 4, Low 8 hours.
+sla_met: 1 if response_hours <= sla_target_hours, otherwise 0.
+delay_reason: Pending for Open; None for resolved at 12 hours or less. Longer Email tickets: Waiting on customer; others: Complex issue.
+
+Closing timestamps are truncated to minutes. Use decimal resolution_hours for duration measures.
